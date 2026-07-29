@@ -66,7 +66,7 @@ function ExternalUpdatePanel() {
         </Button>
         <Button
           variant="secondary"
-          onClick={() => window.open("https://github.com/SEU_UTILIZADOR_GITHUB/vault-keygen/releases", "_blank")}
+          onClick={() => window.open("https://github.com/cary5013/vault-keygen/releases", "_blank")}
         >
           <ExternalLink size={14} /> Ver releases no GitHub
         </Button>

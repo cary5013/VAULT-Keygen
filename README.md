@@ -100,7 +100,7 @@ jobs:
 Ao criar uma tag (`git tag v1.0.0 && git push --tags`), o workflow compila e publica o `.exe` automaticamente num GitHub Release — que é exatamente o que o auto-updater (`electron-updater`) vai consultar.
 
 ### Antes de gerar o instalador
-1. Substitua `SEU_UTILIZADOR_GITHUB` em `package.json` (`build.publish`) pelo seu utilizador/repositório reais.
+1. Substitua `cary5013` em `package.json` (`build.publish`) pelo seu utilizador/repositório reais.
 2. Coloque os ícones em `build/icon.ico` (Windows), `build/icon.icns` (macOS), `build/icon.png` (Linux) — ver `build/README-ICONS.txt`.
 3. Sem certificado de assinatura de código, o Windows/SmartScreen vai mostrar um aviso de "editor desconhecido" — normal para apps gratuitas sem certificado EV, não impede a instalação.
 
