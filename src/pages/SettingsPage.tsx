@@ -505,7 +505,7 @@ function BackupSection({
 }: {
   onExport: () => void;
   onImportClick: () => void;
-  importRef: RefObject<HTMLInputElement | null>;
+  importRef: RefObject<HTMLInputElement>;
   onImportChange: (e: ChangeEvent<HTMLInputElement>) => void;
 }) {
   return (

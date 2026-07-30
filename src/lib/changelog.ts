@@ -33,4 +33,4 @@ export const CHANGELOG: ChangelogVersion[] = [
   }
 ];
 
-export const CURRENT_VERSION = CHANGELOG[0].version;
+export const CURRENT_VERSION = "1.2.3";
