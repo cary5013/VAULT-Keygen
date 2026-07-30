@@ -28,9 +28,8 @@ export const CHANGELOG: ChangelogVersion[] = [
     title: "Lançamento inicial",
     entries: [
       { category: "Sistema", type: "feature", description: "Primeira versão da VAULT KeyGen: Electron + React + TypeScript + Vite + TailwindCSS + Zustand." },
-      { category: "Password Generator", type: "feature", description: "Geração de passwords com comprimento, símbolos, emoji, unicode, lote, histórico e favoritos." },
     ]
   }
 ];
 
-export const CURRENT_VERSION = "1.2.4";
+export const CURRENT_VERSION = "1.1.2";
