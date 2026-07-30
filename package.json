@@ -1,7 +1,7 @@
 {
   "name": "vault-keygen",
   "productName": "VAULT KeyGen",
-  "version": "1.2.5",
+  "version": "1.2.6",
   "description": "Plataforma premium de segurança, privacidade e geração de credenciais — 100% local, 100% offline.",
   "author": "VAULT Interactive",
   "main": "dist-electron/main.js",

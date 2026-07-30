@@ -23,8 +23,8 @@ export const CHANGE_TYPE_LABEL: Record<ChangeType, string> = {
 // Histórico real deste projeto, entrada a entrada — atualizado a cada iteração.
 export const CHANGELOG: ChangelogVersion[] = [
   {
-    version: "1.0.0",
-    date: "2026-07-27T17:15:00Z",
+    version: "1.2.5",
+    date: "2026-07-29T17:15:00Z",
     title: "Lançamento inicial",
     entries: [
       { category: "Sistema", type: "feature", description: "Primeira versão da VAULT KeyGen: Electron + React + TypeScript + Vite + TailwindCSS + Zustand." },
@@ -32,4 +32,4 @@ export const CHANGELOG: ChangelogVersion[] = [
   }
 ];
 
-export const CURRENT_VERSION = "1.2.5";
+export const CURRENT_VERSION = "1.2.6";
