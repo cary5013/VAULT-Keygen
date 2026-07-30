@@ -7,23 +7,57 @@
 :root {
   color-scheme: dark;
 
-  --bg: #050505;
-  --surface: #111111;
-  --surface-2: #171717;
+  /* ——— Fundos ——— */
+  --bg:            #030303;
+  --surface:       #0A0A0A;
+  --surface-2:     #111111;
+  --surface-3:     #181818;
+  --surface-4:     #1F1F1F;
 
-  --border: #262626;
-  --border-hover: #3A3A3A;
+  /* ——— Bordas ——— */
+  --border:        #1C1C1C;
+  --border-hover:  #2A2A2A;
+  --border-strong: #3A3A3A;
+  --border-focus:  #4A4A4A;
 
-  --text: #FFFFFF;
-  --text-secondary: #B3B3B3;
-  --text-muted: #737373;
+  /* ——— Texto ——— */
+  --text:          #FAFAFA;
+  --text-secondary:#A1A1A1;
+  --text-muted:    #6B6B6B;
+  --text-faint:    #4A4A4A;
 
-  --accent: #0A84FF;
-  --accent-ink: #FFFFFF;
-  --accent-hover: #3298FF;
-  --accent-soft: color-mix(in srgb, var(--accent) 14%, transparent);
-  --accent-line: color-mix(in srgb, var(--accent) 34%, transparent);
-  --accent-ring: color-mix(in srgb, var(--accent) 45%, transparent);
+  /* ——— Accent Principal (Grok) ——— */
+  --accent:        #F0F0F0;
+  --accent-ink:    #030303;
+  --accent-hover:  #FFFFFF;
+  --accent-soft:   color-mix(in srgb, var(--accent) 10%, transparent);
+  --accent-line:   color-mix(in srgb, var(--accent) 22%, transparent);
+  --accent-ring:   color-mix(in srgb, var(--accent) 38%, transparent);
+
+  /* ——— Accent Secundário (tech) ——— */
+  --accent-2:      #8BA4FF;          /* azul frio e sofisticado */
+  --accent-2-soft: color-mix(in srgb, var(--accent-2) 12%, transparent);
+  --accent-2-line: color-mix(in srgb, var(--accent-2) 28%, transparent);
+  --accent-2-ring: color-mix(in srgb, var(--accent-2) 40%, transparent);
+
+  /* ——— Estados ——— */
+  --success:       #34D399;
+  --success-soft:  color-mix(in srgb, var(--success) 14%, transparent);
+  --warning:       #FBBF24;
+  --warning-soft:  color-mix(in srgb, var(--warning) 14%, transparent);
+  --danger:        #F87171;
+  --danger-soft:   color-mix(in srgb, var(--danger) 14%, transparent);
+  --info:          #8BA4FF;
+  --info-soft:     color-mix(in srgb, var(--info) 14%, transparent);
+
+  /* ——— Extras úteis ——— */
+  --shadow-sm:     0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md:     0 4px 12px rgba(0, 0, 0, 0.5);
+  --shadow-lg:     0 12px 32px rgba(0, 0, 0, 0.6);
+  --radius-sm:     6px;
+  --radius-md:     10px;
+  --radius-lg:     14px;
+  --radius-xl:     20px;
 }
 
 /* Base */

@@ -1,7 +1,6 @@
 import { useRef, useState } from "react";
-import { Download, Upload, CheckCircle2, XCircle, ShieldCheck } from "lucide-react";
-import { Card, CardHeader } from "@/components/ui/Card";
-import { Button } from "@/components/ui/Button";
+import { Download, Upload, CheckCircle2, XCircle, ShieldCheck, FileCog } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
 import { Toggle, Slider, Input } from "@/components/ui/Controls";
 
 export interface PasswordPolicy {
@@ -52,12 +51,15 @@ export function PolicyBuilder() {
 
   const results = evaluatePolicy(policy, testPassword);
   const allPassed = testPassword.length > 0 && results.every((r) => r.passed);
+  const passedCount = results.filter((r) => r.passed).length;
 
   const exportPolicy = () => {
     const blob = new Blob([JSON.stringify(policy, null, 2)], { type: "application/json" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
-    a.href = url; a.download = `${policy.name.toLowerCase().replace(/\s+/g, "-")}.json`; a.click();
+    a.href = url;
+    a.download = `${policy.name.toLowerCase().replace(/\s+/g, "-")}.json`;
+    a.click();
     URL.revokeObjectURL(url);
   };
 
@@ -67,104 +69,236 @@ export function PolicyBuilder() {
       const parsed = JSON.parse(text) as PasswordPolicy;
       setPolicy(parsed);
     } catch {
-      /* formato invalido - ignorado silenciosamente */
+      /* formato inválido */
     }
   };
 
   return (
-    <div className="grid grid-cols-3 gap-6">
-      <div className="col-span-2 space-y-6">
-        <Card>
-          <CardHeader
-            title="Modelo de política"
-            subtitle="Comece a partir de um modelo ou personalize do zero"
-            action={
-              <div className="flex gap-2">
-                <Button size="sm" onClick={exportPolicy}><Download size={13} /> Exportar</Button>
-                <Button size="sm" variant="secondary" onClick={() => importRef.current?.click()}><Upload size={13} /> Importar</Button>
-                <input ref={importRef} type="file" accept="application/json" className="hidden" onChange={(e) => e.target.files?.[0] && importPolicy(e.target.files[0])} />
+    <div className="grid grid-cols-12 gap-5 h-full">
+
+      {/* LEFT */}
+      <div className="col-span-8 flex flex-col gap-5">
+
+        {/* Templates + Export/Import */}
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+          className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5"
+        >
+          <div className="flex items-center justify-between mb-4">
+            <div className="flex items-center gap-2.5">
+              <div className="h-8 w-8 rounded-lg bg-[var(--surface-2)] border border-[var(--border)] flex items-center justify-center">
+                <FileCog size={14} strokeWidth={1.8} className="text-[var(--text)]" />
               </div>
-            }
-          />
-          <div className="px-5 pb-5 flex flex-wrap gap-2">
-            {TEMPLATES.map((t) => (
+              <div>
+                <p className="text-[13.5px] font-medium text-[var(--text)]">Modelo de política</p>
+                <p className="text-[11.5px] text-[var(--text-faint)]">Comece a partir de um template ou personalize</p>
+              </div>
+            </div>
+
+            <div className="flex gap-2">
               <button
-                key={t.name}
-                onClick={() => setPolicy(t)}
-                className={`btn btn-sm ${policy.name === t.name ? "accent-selected" : ""}`}
+                onClick={exportPolicy}
+                className="h-8 px-3 rounded-lg flex items-center gap-1.5 text-[12.5px] font-medium
+                           border border-[var(--border)] bg-[var(--surface-2)]
+                           text-[var(--text-secondary)] hover:text-[var(--text)] hover:border-[var(--border-hover)]
+                           transition-all duration-150"
               >
-                {t.name}
+                <Download size={13} strokeWidth={1.8} />
+                Exportar
               </button>
-            ))}
+              <button
+                onClick={() => importRef.current?.click()}
+                className="h-8 px-3 rounded-lg flex items-center gap-1.5 text-[12.5px] font-medium
+                           border border-[var(--border)] bg-[var(--surface-2)]
+                           text-[var(--text-secondary)] hover:text-[var(--text)] hover:border-[var(--border-hover)]
+                           transition-all duration-150"
+              >
+                <Upload size={13} strokeWidth={1.8} />
+                Importar
+              </button>
+              <input
+                ref={importRef}
+                type="file"
+                accept="application/json"
+                className="hidden"
+                onChange={(e) => e.target.files?.[0] && importPolicy(e.target.files[0])}
+              />
+            </div>
           </div>
-        </Card>
 
-        <Card className="p-6 space-y-6">
-          <Input value={policy.name} onChange={(e) => setPolicy((p) => ({ ...p, name: e.target.value }))} placeholder="Nome da política" />
+          <div className="flex flex-wrap gap-2">
+            {TEMPLATES.map((t) => {
+              const active = policy.name === t.name;
+              return (
+                <button
+                  key={t.name}
+                  onClick={() => setPolicy(t)}
+                  className={`relative h-8 px-3.5 rounded-lg text-[12.5px] font-medium transition-all duration-150 ${
+                    active
+                      ? "text-[var(--text)]"
+                      : "text-[var(--text-secondary)] border border-[var(--border)] hover:text-[var(--text)] hover:border-[var(--border-hover)]"
+                  }`}
+                >
+                  {active && (
+                    <motion.div
+                      layoutId="policy-template"
+                      className="absolute inset-0 rounded-lg border border-[var(--accent-line)]"
+                      style={{ background: "var(--accent-soft)" }}
+                      transition={{ type: "spring", stiffness: 480, damping: 36 }}
+                    />
+                  )}
+                  <span className="relative z-10">{t.name}</span>
+                </button>
+              );
+            })}
+          </div>
+        </motion.div>
+
+        {/* Policy Settings */}
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.35, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
+          className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 space-y-6"
+        >
+          <div>
+            <p className="text-[11px] uppercase tracking-[0.1em] text-[var(--text-muted)] font-semibold mb-2.5">
+              Nome da política
+            </p>
+            <Input
+              value={policy.name}
+              onChange={(e) => setPolicy((p) => ({ ...p, name: e.target.value }))}
+              placeholder="Nome da política"
+            />
+          </div>
 
           <div>
-            <div className="flex items-center justify-between mb-2">
-              <span className="text-[13.5px] text-vault-text">Comprimento mínimo</span>
-              <span className="text-[13.5px] text-vault-bright font-mono">{policy.minLength}</span>
+            <div className="flex items-center justify-between mb-2.5">
+              <span className="text-[13px] text-[var(--text-secondary)]">Comprimento mínimo</span>
+              <span className="text-[13.5px] font-mono tabular-nums text-[var(--text)]">{policy.minLength}</span>
             </div>
-            <Slider value={policy.minLength} min={4} max={64} onChange={(v) => setPolicy((p) => ({ ...p, minLength: v }))} />
+            <Slider
+              value={policy.minLength}
+              min={4}
+              max={64}
+              onChange={(v) => setPolicy((p) => ({ ...p, minLength: v }))}
+            />
           </div>
 
           <div>
-            <div className="flex items-center justify-between mb-2">
-              <span className="text-[13.5px] text-vault-text">Comprimento máximo</span>
-              <span className="text-[13.5px] text-vault-bright font-mono">{policy.maxLength}</span>
+            <div className="flex items-center justify-between mb-2.5">
+              <span className="text-[13px] text-[var(--text-secondary)]">Comprimento máximo</span>
+              <span className="text-[13.5px] font-mono tabular-nums text-[var(--text)]">{policy.maxLength}</span>
             </div>
-            <Slider value={policy.maxLength} min={8} max={256} onChange={(v) => setPolicy((p) => ({ ...p, maxLength: v }))} />
+            <Slider
+              value={policy.maxLength}
+              min={8}
+              max={256}
+              onChange={(v) => setPolicy((p) => ({ ...p, maxLength: v }))}
+            />
           </div>
 
           <div>
-            <div className="flex items-center justify-between mb-2">
-              <span className="text-[13.5px] text-vault-text">Entropia mínima exigida</span>
-              <span className="text-[13.5px] text-vault-bright font-mono">{policy.minEntropyBits} bits</span>
+            <div className="flex items-center justify-between mb-2.5">
+              <span className="text-[13px] text-[var(--text-secondary)]">Entropia mínima</span>
+              <span className="text-[13.5px] font-mono tabular-nums text-[var(--text)]">{policy.minEntropyBits} bits</span>
             </div>
-            <Slider value={policy.minEntropyBits} min={20} max={128} onChange={(v) => setPolicy((p) => ({ ...p, minEntropyBits: v }))} />
+            <Slider
+              value={policy.minEntropyBits}
+              min={20}
+              max={128}
+              onChange={(v) => setPolicy((p) => ({ ...p, minEntropyBits: v }))}
+            />
           </div>
 
-          <div className="grid grid-cols-2 gap-x-6 gap-y-4">
-            <Toggle label="Exigir maiúsculas" checked={policy.requireUpper} onChange={(v) => setPolicy((p) => ({ ...p, requireUpper: v }))} />
-            <Toggle label="Exigir minúsculas" checked={policy.requireLower} onChange={(v) => setPolicy((p) => ({ ...p, requireLower: v }))} />
-            <Toggle label="Exigir números" checked={policy.requireDigit} onChange={(v) => setPolicy((p) => ({ ...p, requireDigit: v }))} />
-            <Toggle label="Exigir símbolos" checked={policy.requireSymbol} onChange={(v) => setPolicy((p) => ({ ...p, requireSymbol: v }))} />
-            <Toggle label="Proibir repetições" checked={policy.forbidRepeats} onChange={(v) => setPolicy((p) => ({ ...p, forbidRepeats: v }))} />
-            <Toggle label="Proibir padrões comuns" checked={policy.forbidCommonPatterns} onChange={(v) => setPolicy((p) => ({ ...p, forbidCommonPatterns: v }))} />
+          <div>
+            <p className="text-[11px] uppercase tracking-[0.1em] text-[var(--text-muted)] font-semibold mb-3.5">
+              Requisitos
+            </p>
+            <div className="grid grid-cols-2 gap-x-6 gap-y-3.5">
+              <Toggle label="Exigir maiúsculas" checked={policy.requireUpper} onChange={(v) => setPolicy((p) => ({ ...p, requireUpper: v }))} />
+              <Toggle label="Exigir minúsculas" checked={policy.requireLower} onChange={(v) => setPolicy((p) => ({ ...p, requireLower: v }))} />
+              <Toggle label="Exigir números" checked={policy.requireDigit} onChange={(v) => setPolicy((p) => ({ ...p, requireDigit: v }))} />
+              <Toggle label="Exigir símbolos" checked={policy.requireSymbol} onChange={(v) => setPolicy((p) => ({ ...p, requireSymbol: v }))} />
+              <Toggle label="Proibir repetições" checked={policy.forbidRepeats} onChange={(v) => setPolicy((p) => ({ ...p, forbidRepeats: v }))} />
+              <Toggle label="Proibir padrões comuns" checked={policy.forbidCommonPatterns} onChange={(v) => setPolicy((p) => ({ ...p, forbidCommonPatterns: v }))} />
+            </div>
           </div>
-        </Card>
+        </motion.div>
       </div>
 
-      <Card className="p-6 h-fit">
-        <div className="flex items-center gap-2 mb-3">
-          <ShieldCheck size={16} className="accent-text" />
-          <p className="text-[13.5px] font-medium text-vault-text">Testar política</p>
-        </div>
-        <Input
-          value={testPassword}
-          onChange={(e) => setTestPassword(e.target.value)}
-          placeholder="Escreva uma password para testar…"
-          className="mb-4 font-mono"
-        />
-        <div className="space-y-2">
-          {results.map((r) => (
-            <div key={r.rule} className="flex items-center gap-2">
-              {r.passed ? <CheckCircle2 size={14} className="accent-text shrink-0" /> : <XCircle size={14} className="text-vault-muted shrink-0" />}
-              <span className={`text-[12.5px] ${r.passed ? "text-vault-text" : "text-vault-muted"}`}>{r.rule}</span>
+      {/* RIGHT — Tester */}
+      <motion.div
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.35, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+        className="col-span-4"
+      >
+        <div className="h-full rounded-2xl border border-[var(--border)] bg-[var(--surface)] flex flex-col overflow-hidden">
+          <div className="px-5 pt-5 pb-4 border-b border-[var(--border)]">
+            <div className="flex items-center gap-2.5 mb-1">
+              <ShieldCheck size={15} strokeWidth={1.8} className="text-[var(--text)]" />
+              <h3 className="text-[14px] font-medium text-[var(--text)]">Testar política</h3>
             </div>
-          ))}
-        </div>
-        {testPassword && (
-          <div
-            className="mt-4 p-3 rounded-xl text-center text-[13px] font-medium"
-            style={allPassed ? { background: "var(--accent)", color: "var(--accent-ink)" } : { background: "rgba(255,255,255,0.05)", color: "var(--text-secondary)" }}
-          >
-            {allPassed ? "Conforme com a política" : "Não conforme"}
+            <p className="text-[12px] text-[var(--text-faint)]">
+              {testPassword ? `${passedCount}/${results.length} regras cumpridas` : "Escreva uma password para validar"}
+            </p>
           </div>
-        )}
-      </Card>
+
+          <div className="px-5 pt-4 pb-3">
+            <Input
+              value={testPassword}
+              onChange={(e) => setTestPassword(e.target.value)}
+              placeholder="Password de teste…"
+              className="font-mono h-10"
+            />
+          </div>
+
+          <div className="flex-1 overflow-y-auto px-5 pb-4 space-y-1.5">
+            {results.map((r, i) => (
+              <motion.div
+                key={r.rule}
+                initial={{ opacity: 0, x: -6 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: 0.05 + i * 0.03 }}
+                className="flex items-center gap-2.5 py-1.5"
+              >
+                {r.passed ? (
+                  <CheckCircle2 size={14} strokeWidth={1.8} className="text-[var(--success)] shrink-0" />
+                ) : (
+                  <XCircle size={14} strokeWidth={1.8} className="text-[var(--text-faint)] shrink-0" />
+                )}
+                <span className={`text-[12.5px] ${r.passed ? "text-[var(--text)]" : "text-[var(--text-muted)]"}`}>
+                  {r.rule}
+                </span>
+              </motion.div>
+            ))}
+          </div>
+
+          <AnimatePresence>
+            {testPassword.length > 0 && (
+              <motion.div
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: 8 }}
+                className="px-5 pb-5"
+              >
+                <div
+                  className={`h-11 rounded-xl flex items-center justify-center text-[13.5px] font-medium transition-colors duration-200 ${
+                    allPassed
+                      ? "bg-[var(--success)] text-[#030303]"
+                      : "bg-[var(--surface-2)] border border-[var(--border)] text-[var(--text-secondary)]"
+                  }`}
+                >
+                  {allPassed ? "✓ Conforme com a política" : "Não conforme"}
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+      </motion.div>
     </div>
   );
 }

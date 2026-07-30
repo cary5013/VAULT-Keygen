@@ -6,7 +6,7 @@ export interface AccentColor {
 }
 
 export const ACCENT_COLORS: AccentColor[] = [
-  { id: "graphite", label: "Grafite", hex: "#FFFFFF", ink: "#0A0A0B" },
+  { id: "graphite", label: "Grafite", hex: "#c4c4c4", ink: "#0A0A0B" },
   { id: "blue", label: "Azul", hex: "#0A84FF", ink: "#FFFFFF" },
   { id: "indigo", label: "Índigo", hex: "#5E5CE6", ink: "#FFFFFF" },
   { id: "purple", label: "Roxo", hex: "#BF5AF2", ink: "#FFFFFF" },
